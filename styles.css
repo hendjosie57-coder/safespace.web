@@ -1,0 +1,300 @@
+/* Warm, Playful Palette (Soft Brutalism) */
+:root {
+  --bg-color: #fff9f2;         /* Extremely warm, soft cream/peach background */
+  --border-color: #1e1e1e;     /* Crisp charcoal border */
+  --card-bg: #ffffff;          /* Pure white card bodies */
+  
+  /* Soft, warm, non-danger accent pastels */
+  --accent-peach: #ffdca9;     /* Soft peach for header */
+  --accent-mint: #d4f0f0;      /* Calming mint green */
+  --accent-yellow: #ffeaa7;    /* Playful sun yellow */
+  --accent-lavender: #e3d5ca;  /* Grounding sand/lavender */
+  --accent-pink: #ffcad4;      /* Soft rose */
+  
+  --shadow-style: 5px 5px 0px var(--border-color);
+  --border-radius-cozy: 16px;  /* Playful rounded corners */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--border-color);
+  line-height: 1.5;
+  padding-bottom: 20px;
+}
+
+/* Warm & Playful Header (Replaces danger red with warm peach) */
+.cozy-header {
+  background-color: var(--accent-peach);
+  border-bottom: 4px solid var(--border-color);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.header-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cozy-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.cozy-header p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* 2-Column Dashboard Layout (Fights single vertical line design) */
+.dashboard-grid {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* Wide main column, compact side column */
+  gap: 24px;
+}
+
+.dashboard-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cozy Card Styling (Soft Brutalist - rounded and shadowed) */
+.cozy-card {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-color);
+  box-shadow: var(--shadow-style);
+  border-radius: var(--border-radius-cozy);
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cozy-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 800;
+  display: inline-block;
+  background-color: var(--accent-yellow);
+  padding: 2px 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.cozy-card p {
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  margin-bottom: 16px;
+}
+
+/* Interactive Elements & Buttons */
+button {
+  background-color: #ffffff;
+  color: var(--border-color);
+  border: 3px solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--border-color);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--border-color);
+}
+
+/* Mood Selection Grid */
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mood-btn {
+  background-color: var(--accent-pink);
+}
+
+.hidden-box {
+  display: none;
+  background-color: var(--accent-mint);
+  border: 3px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 3px 3px 0px var(--border-color);
+}
+
+/* Calming Corner & Safe Breathing Container [1] */
+.breathing-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #fffdfa;
+  border: 3px dashed var(--border-color);
+  border-radius: var(--border-radius-cozy);
+  margin-bottom: 16px;
+  overflow: hidden; /* Prevents any expansion leakage [1] */
+}
+
+/* Wrapper to fix bounding box limits of expanding circle [1] */
+.breathing-circle-wrapper {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.breath-circle {
+  width: 70px;
+  height: 70px;
+  background-color: var(--accent-pink);
+  border: 3px solid var(--border-color);
+  border-radius: 50%;
+  transition: transform 4s ease-in-out, background-color 4s ease-in-out;
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+/* Restrained scale expansion: keeps scaling safely within the 150px boundary [1] */
+.breath-circle.inhale {
+  transform: scale(1.6); 
+  background-color: var(--accent-mint);
+}
+
+#breath-text {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.breath-toggle-btn {
+  width: 100%;
+  background-color: var(--accent-mint);
+}
+
+/* Anonymous Vent Form & Wall */
+.vent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border: 3px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+  background-color: #fafafa;
+  resize: none;
+}
+
+textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+}
+
+.submit-btn {
+  align-self: flex-end;
+  background-color: var(--accent-peach);
+}
+
+.vent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.vent-sticky {
+  border: 3px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 3px 3px 0px var(--border-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.vent-time {
+  font-size: 0.75rem;
+  text-align: right;
+  opacity: 0.6;
+  margin-top: 8px;
+}
+
+/* Urgent Resource Grid */
+.urgent-widget {
+  background-color: #fff9f6;
+  border-color: var(--border-color);
+}
+
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-item {
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.help-item strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.help-item p {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+/* Cozy Footer Styling */
+.cozy-footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.85rem;
+  border-top: 3px solid var(--border-color);
+  background-color: #eae5dc;
+  margin-top: 40px;
+}
+
+/* Responsive CSS for Small Screens */
+@media (max-width: 850px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr; /* Stack vertically on smaller screens */
+    margin-top: 15px;
+  }
+  
+  .vent-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSpace - Your Cozy Mental Health Corner</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Matches the plural 'styles.css' in StackBlitz -->
+</head>
+<body>
+
+  <!-- Playful, Warm Header -->
+  <header class="cozy-header">
+    <div class="header-content">
+      <h1>SafeSpace 🧸</h1>
+      <p>A completely anonymous, judgment-free dashboard built just for you to pause and check in.</p>
+    </div>
+  </header>
+
+  <!-- Dashboard Container -->
+  <main class="dashboard-grid">
+
+    <!-- LEFT COLUMN (Check-in & Venting) -->
+    <div class="dashboard-col main-col">
+      
+      <!-- Mood Tracker Widget -->
+      <section class="cozy-card mood-widget">
+        <h2>How's your energy today?</h2>
+        <p>Pick the emoji that matches your mood to unlock a gentle coping tool.</p>
+        
+        <div class="mood-buttons">
+          <button class="mood-btn" onclick="selectMood('stressed', '🤯 Overthinking')">🤯 Overthinking</button>
+          <button class="mood-btn" onclick="selectMood('sad', '🥺 Heavy Heart')">🥺 Heavy Heart</button>
+          <button class="mood-btn" onclick="selectMood('tired', '🥱 Low Battery')">🥱 Low Battery</button>
+          <button class="mood-btn" onclick="selectMood('anxious', '😰 Jittery')">😰 Jittery</button>
+        </div>
+
+        <div id="mood-response" class="hidden-box">
+          <h3 id="response-title"></h3>
+          <p id="response-text"></p>
+        </div>
+      </section>
+
+      <!-- Anonymous Vent Wall Widget -->
+      <section class="cozy-card vent-widget">
+        <h2>The Cozy Vent Wall</h2>
+        <p>Write down whatever is cluttering your mind. No logins, no tracking. Let it go into the virtual wind.</p>
+        
+        <div class="vent-form">
+          <textarea id="vent-input" placeholder="What's on your mind? (Keep it under 150 letters...)" maxlength="150"></textarea>
+          <button class="submit-btn" onclick="postVent()">Release Thought 🎈</button>
+        </div>
+
+        <h3>Recent Anonymous Vents</h3>
+        <div id="vent-wall" class="vent-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN (Calming Corner & Help) -->
+    <div class="dashboard-col side-col">
+      
+      <!-- Calming Corner Breathing Widget -->
+      <section class="cozy-card breathing-widget">
+        <h2>Calming Corner</h2>
+        <p>Match your breathing to the expanding circle to slow down your nervous system.</p>
+        
+        <!-- The container that perfectly restricts the circle -->
+        <div class="breathing-container">
+          <div class="breathing-circle-wrapper">
+            <div id="breath-circle" class="breath-circle"></div>
+          </div>
+          <p id="breath-text">Ready to pause?</p>
+        </div>
+        
+        <button id="breath-btn" class="breath-toggle-btn" onclick="toggleBreathing()">Start Breathing</button>
+      </section>
+
+      <!-- Support / Resource Widget -->
+      <section class="cozy-card urgent-widget">
+        <h2>Need to Talk to Someone? 💬</h2>
+        <p>If you need immediate support, these lines are free, confidential, and run by people who care.</p>
+        <div class="help-list">
+          <div class="help-item">
+            <strong>988 Crisis Lifeline</strong>
+            <p>Call or Text <strong>988</strong> (24/7 Support)</p>
+          </div>
+          <div class="help-item">
+            <strong>The Trevor Project</strong>
+            <p>Call 866-488-7386 or Text <strong>START to 678-678</strong></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="cozy-footer">
+    <p>SafeSpace is built with love for students. Your data remains completely private on your device.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
